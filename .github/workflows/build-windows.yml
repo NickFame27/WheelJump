@@ -7,21 +7,22 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Get source
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Install Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements-build.txt
+          python -m pip install pynput pyinstaller
 
       - name: Build EXE
         run: |
-          python -m pip install pyinstaller pynput
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name WheelJump --collect-all pynput WheelJump.py
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name WheelJump WheelJump.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
