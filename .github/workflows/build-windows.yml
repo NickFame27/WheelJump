@@ -1,13 +1,17 @@
 name: Build WheelJump for Windows
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
+
     steps:
-      - name: Get source
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Install Python
@@ -22,7 +26,7 @@ jobs:
 
       - name: Build EXE
         run: |
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name WheelJump WheelJump.py
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name WheelJump --collect-all pynput WheelJump.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
